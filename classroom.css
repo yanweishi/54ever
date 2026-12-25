@@ -1,0 +1,67 @@
+#rehearsal,[hidden]{display:none!important}
+#game[data-chapter=classroom]{--art:62vh;--art:62dvh;transition:grid-template-rows .5s ease-in-out}
+#game[data-chapter=classroom] :is(#panorama,#sign,#station,#duang,.themes,.chapters,#scores){display:none}
+#game[data-chapter=classroom] #rehearsal{display:block!important;height:100%;width:100%;touch-action:manipulation}
+#game[data-chapter=classroom] #musicbox{top:43%;width:min(72cqh,65vw,330px)}
+#game[data-chapter=classroom] #guide{top:93%;letter-spacing:.12em}
+#game[data-chapter=classroom] #paper:not(.audio-help).played #guide{opacity:1}
+#game[data-chapter=classroom]:not([data-room=wind],[data-room=full],[data-room=exit]) #musicbox{display:none}
+#game[data-chapter=classroom]:is([data-room=wind],[data-room=exit]) #musicbox{animation:arrive .5s both}
+#game[data-chapter=classroom][data-room=full] #musicbox{animation:wind-away .34s .27s ease-in both}
+@keyframes wind-away{to{opacity:0;transform:translate(-50%,-45%) scale(.96)}}
+#game[data-chapter=classroom]:is([data-room=exit],[data-room=letter]){background:#171829;color:#ffe7c4}
+#game[data-room=exit] #guide{color:#ffe7c4}
+#game[data-room=exit] #stage{mask-image:linear-gradient(transparent,#000 7% 93%,transparent)}
+#game[data-chapter=classroom]:not([data-room=wind],[data-room=full],[data-room=exit]){--art:91dvh}
+#game[data-chapter=classroom][data-next]{cursor:pointer;touch-action:manipulation}
+#game[data-chapter=classroom][data-next] #paper:before{
+ content:"轻点继续";position:absolute;left:50%;bottom:calc(22px + max(9px,env(safe-area-inset-bottom),2vh));
+ transform:translate(-50%,50%);white-space:nowrap;pointer-events:none;
+ color:#82736a;letter-spacing:.13em;font-size:clamp(13px,1.6vh,16px)
+}
+@media(hover:hover) and (min-width:600px){
+ #game[data-chapter=classroom][data-next] #paper:before{content:"点击或按空格继续"}
+}
+@media(prefers-reduced-motion:no-preference){
+ #game[data-chapter=classroom][data-next] #paper:before{animation:arrive .3s both}
+}
+#game:is([data-room=ready],[data-room=bell],[data-room=letter],[data-room=clean],[data-room=puzzle]) footer{visibility:hidden}
+#game[data-chapter=classroom] footer{bottom:max(9px,env(safe-area-inset-bottom),2vh)}
+#class-overlay{position:fixed;inset:0;isolation:isolate;pointer-events:none;z-index:8;display:grid;place-items:center}
+#start-class,#date{position:absolute;inset:0;display:grid;place-items:center;background:white}
+#start-class{margin:auto;display:flex;justify-content:center;align-items:center;gap:.45em;font:24px var(--font);letter-spacing:.22em;pointer-events:auto}
+#start-class span{font-size:18px}
+#date{color:#554337}
+#date svg{width:min(35.5vw,195px);transform:rotate(-2deg)}
+#blackout{position:absolute;inset:0;background:#060606;opacity:0}
+#dedication{position:relative;width:100%;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff8eb;padding:max(18px,env(safe-area-inset-top)) 6vw max(18px,env(safe-area-inset-bottom));background:#060606;overflow:auto;pointer-events:auto}
+#letter{font:clamp(17px,2.25vh,25px)/1.95 var(--font);letter-spacing:.045em;width:min(100%,30em);flex:none}
+#letter p>span{display:inline-block;max-width:100%;vertical-align:top}
+#letter p:nth-child(1),#letter p:nth-child(5){font-family:Georgia,serif;color:#d1b699;font-style:italic}
+#letter p:nth-child(3){margin-top:1.35em}
+#letter p:nth-child(5){margin-top:1.7em}
+#letter p:nth-child(n+6){font-size:.87em;line-height:2}
+#letter p:last-child{margin-top:.24em;color:#ffe4b4;letter-spacing:.1em}
+#letter span.typing{position:relative}
+#letter span.typing:after{content:'';position:absolute;left:100%;bottom:.02em;height:1em;width:1px;background:#ffefd6;animation:cursor .85s steps(1) infinite}
+@keyframes cursor{50%{opacity:0}}
+#knit{display:block;flex:none;height:min(14vh,121px);margin:1.5vh auto 0;animation:arrive 1.2s both}
+#knit[hidden]{display:block!important;visibility:hidden;animation:none}
+#knit img{height:100%;transition:transform .3s}
+#knit:hover img{transform:rotate(5deg) scale(1.07)}
+@keyframes arrive{from{opacity:0}to{opacity:1}}
+@media(max-width:780px),(max-aspect-ratio:1/1){
+ #game[data-chapter=classroom]{--art:56dvh}
+ #game[data-chapter=classroom] #musicbox{width:min(66cqh,62vw);top:37%}
+ #game[data-chapter=classroom] #guide{font-size:14px}
+ #letter{font-size:clamp(14px,min(4.35vw,2.48dvh),20px)}
+ #knit{height:min(12vh,93px)}
+}
+@media(max-height:570px){
+ #letter{font-size:clamp(12px,3.6vh,16px);line-height:1.45}
+ #letter p:nth-child(3),#letter p:nth-child(5){margin-top:.7em}
+ #letter p:last-child{line-height:1.6;max-width:none}
+ #game[data-chapter=classroom] #musicbox{top:37%}
+ #game[data-chapter=classroom] #guide{font-size:12px}
+ #dedication{justify-content:safe center}
+}

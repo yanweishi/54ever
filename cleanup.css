@@ -1,0 +1,88 @@
+/* 一教 · 收拾教室 */
+#tidy {
+  position:fixed; inset:0; margin:0; padding:0; width:100%; height:100%;
+  max-width:none;max-height:none; border:0; background:white; color:#58443b;
+  overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none;
+  overscroll-behavior:none; isolation:isolate; z-index:10000;
+  transition:opacity .55s ease; animation:tidy-in .5s ease;
+}
+@keyframes tidy-in { from { opacity:0 } to {opacity:1} }
+#tidy::backdrop { background:transparent }
+#tidy [hidden] { display:none !important }
+#tidy .tidy-page {
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; opacity:1;
+  padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  transition:opacity .45s ease;
+}
+#tidy .tidy-page.fading { opacity:0; pointer-events:none }
+#tidy .tidy-desk { position:relative; flex:none; touch-action:none }
+#tidy canvas { width:100%; height:100%; touch-action:none; outline:none }
+#tidy .tidy-hit { position:absolute; outline-offset:1px; border-radius:8px }
+#tidy .tidy-hit:focus-visible { outline:2px dashed #e69353 }
+#tidy .tidy-caption {
+  display:grid; justify-items:center; flex:none; padding-top:clamp(14px,3.4vh,42px);
+  gap:clamp(12px,2.1vh,26px); pointer-events:none; text-align:center;
+}
+#tidy .tidy-hint { font:clamp(17px,2.2vh,25px)/1.5 var(--font,serif); letter-spacing:.12em; margin:0; min-height:1.5em }
+#tidy .tidy-beads {display:flex; gap:13px}
+#tidy .tidy-beads i { width:7px;height:7px; border:1px solid #ad9281; border-radius:53% 47% 58% 42%;transform:rotate(-19deg); opacity:.68 }
+#tidy .tidy-beads i:nth-child(even) { transform:rotate(64deg) }
+#tidy .tidy-beads i.past { background:#af8871; border-color:#af8871 }
+#tidy .tidy-beads i.here { background:#cb743a; border-color:#bb6334; transform:scale(1.22); opacity:1 }
+#tidy .tidy-restart {
+  position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left)); 
+  width:46px;height:46px; color:#765f52; display:grid; place-items:center; opacity:.76;
+}
+#tidy .tidy-restart:disabled {opacity:0; pointer-events:none}
+#tidy .tidy-restart svg {width:25px;height:25px}
+#tidy .tidy-dim { position:absolute; inset:0; background:#000; opacity:0; transition:opacity .52s ease;pointer-events:none }
+#tidy .tidy-dim.black {opacity:1 !important;pointer-events:auto;transition-duration:.95s}
+#tidy .tidy-save {
+  position:absolute; inset:0; display:grid; place-items:center;
+  background:rgba(25,20,25,.13); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+}
+#tidy .tidy-alert {
+  width:min(292px,87vw); padding:24px 17px 17px; text-align:center; color:white;
+  background:linear-gradient(155deg,rgba(71,72,75,.99),#343438); border:1px solid #858483;
+  border-radius:16px; box-shadow:0 16px 48px #1b141754; display:grid; justify-items:center; gap:10px;
+}
+#tidy .tidy-record {width:61px; height:61px; border-radius:14px; display:grid; place-items:center;
+  background:linear-gradient(130deg,#3e4449,#060708 70%);border:2px solid #b7c0c7;box-shadow:1px 3px 6px #09090980}
+#tidy .tidy-record::after {content:""; width:44px;height:44px;border-radius:50%; background:
+  radial-gradient(circle,#191b1c 0 6%,#69696b55 7%,#ffffff6b 11%,rgba(0,0,0,.12) 12% 19%,transparent 20%),
+  repeating-radial-gradient(circle,#27273222 0 1px,transparent 1.2px 1.75px),
+  repeating-conic-gradient(#718194,white 19deg,#919baf 57deg,#586371 68deg,#fbfbff 96deg,#718194 120deg)}
+#tidy .tidy-alert p { font:600 16px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; margin:5px 0 9px; text-wrap:balance }
+#tidy .tidy-alert button { border-radius:8px; min-height:39px; width:100%; color:#fff; background:#1475ed; font-size:16px; font-weight:500; line-height:1.2; }
+#tidy .tidy-alert button+button { background:#717175; color:white }
+#tidy .tidy-alert button:active { filter:brightness(.88) }
+#tidy .tidy-alert button:focus-visible { outline:2px solid white; outline-offset:2px }
+#tidy.waiting, #tidy.waiting * {cursor:none !important}
+#tidy .tidy-wheel {
+  --p:45px; position:fixed; z-index:2; pointer-events:none; transform:translate(-50%,-50%);
+  width:var(--p);height:var(--p);border-radius:50%; overflow:hidden;
+  box-shadow:inset 1px 1px 4px #fff9, inset 0 -3px 5px #0006,0 3px 6px #0004;
+}
+#tidy .tidy-wheel svg { animation:tidy-spin .8s linear infinite }
+#tidy .tidy-wheel::after { position:absolute; inset:0; border-radius:50%; content:""; background:radial-gradient(ellipse 42% 28% at 50% 21%,#fff9,transparent),radial-gradient(circle,transparent 51%,#1114 69%) }
+@keyframes tidy-spin {to {transform:rotate(360deg)}}
+@media(max-height:510px){
+  #tidy .tidy-page { padding-top:8px;padding-bottom:8px }
+  #tidy .tidy-caption {padding-top:8px;gap:7px}
+  #tidy .tidy-hint {font-size:16px}
+  #tidy .tidy-alert {gap:7px;padding:10px 16px}
+  #tidy .tidy-record {transform:scale(.75)}
+  #tidy .tidy-alert p {margin:0 0 5px}
+  #tidy .tidy-restart {bottom:4px;left:4px}
+}
+#tidy .tidy-hint, #tidy .tidy-wheel, #tidy .tidy-restart {transition:opacity .18s ease}
+#tidy.waiting:focus {outline:none}
+#tidy .tidy-save:not([hidden]) {animation:tidy-in .15s ease}
+#tidy .tidy-alert {animation:tidy-pop .19s ease-out}
+#tidy.waiting .tidy-save:not([hidden]) {animation:tidy-in .16s ease reverse both; pointer-events:none}
+#tidy .tidy-wheel:not([hidden]) {animation:tidy-in .14s ease}
+@keyframes tidy-pop {from {transform:scale(.9)} to {transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){
+  #tidy .tidy-alert {animation:none}
+}

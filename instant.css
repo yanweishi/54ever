@@ -1,0 +1,84 @@
+/* instax mini. White stock 54 × 86 mm, exposed area 46 × 62 mm. */
+#instant-print{
+  --film:min(79vw,44vh,530px);
+  --film:min(79vw,44dvh,530px);
+  position:fixed;inset:0;
+  max-width:none;max-height:none;width:100%;height:100%;
+  margin:0;padding:0;border:0;overflow:hidden;
+  background:#fff;color:var(--ink);
+  touch-action:none;overscroll-behavior:none;
+  -webkit-touch-callout:none;
+}
+#instant-print[open]{display:grid;place-items:center}
+#instant-print::backdrop{background:transparent}
+#instant-print.closing{pointer-events:none}
+#instant-print.closing::after,.instant-return{
+  content:"";position:fixed;inset:0;z-index:999;background:#fff;pointer-events:none;
+  animation:instant-appear .21s ease-out both
+}
+.instant-return{animation:instant-appear .33s ease-in reverse both}
+#instant-print [hidden]{display:none!important}
+#instant-print .instant-card{
+  position:relative;width:var(--film);aspect-ratio:54/86;
+  border-radius:1.4% / .86%;
+  background:
+    repeating-linear-gradient(22deg,#50504e03 0 1px,#ffffff09 1.5px 3px),
+    linear-gradient(121deg,#fffffd 0%,#faf9f6 30%,#fffefa 56%,#f5f3ef 100%);
+  box-shadow:
+    inset 0 0 0 1px #a5957c33,inset 0 0 0 2px #fffc,
+    0 1px 1px #8f7f6c59,0 3px 3px #7d6f6321,2px 7px 15px #73605020,4px 16px 48px #52473f1f;
+  outline:none;touch-action:none;cursor:grab;transform:rotate(-2.7deg);
+  transition:transform .55s cubic-bezier(.2,1.35,.4,1),box-shadow .35s;
+  animation:instant-appear .65s ease-out both;
+}
+#instant-print .instant-card.moving{
+  cursor:grabbing;
+  transition:transform .075s ease-out,box-shadow .22s;
+  box-shadow:inset 0 0 0 1px #b8ac9a33,0 1px 1px #8f7f6c40,2px 6px 14px #483d3219,6px 21px 58px #473b302e;
+}
+#instant-print.developed .instant-card{cursor:default;transform:rotate(-1.2deg)}
+#instant-print .instant-window{
+  position:absolute;top:6.4%;left:calc(100% * 4 / 54);
+  width:calc(100% * 46 / 54);height:calc(100% * 62 / 86);
+  overflow:hidden;background:#fff;border-radius:.4% / .3%;
+  box-shadow:0 -1px 1px #75634d33,0 1px 1px #fff;
+  pointer-events:none;
+}
+#instant-print .instant-window::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(130deg,#ffffff13 0%,#ffffff02 28%,transparent 47%,#ffffff0a 53%,transparent 89%);
+  box-shadow:inset 1px 1px 3px #44332122,inset 0 0 0 1px #6c58421a;
+}
+#instant-print canvas{
+  width:100%;height:100%;object-fit:cover;opacity:0;
+  transition:opacity .24s linear,filter .24s linear;
+}
+#instant-print .moving canvas{transition-duration:.08s}
+#instant-print .instant-hint{
+  position:absolute;bottom:calc(50% - var(--film) * 43 / 54 - clamp(33px,7vh,78px));
+  color:#756b65;font-size:clamp(15px,1.25vw,20px);letter-spacing:.16em;
+  pointer-events:none;animation:instant-appear .5s ease both;
+}
+#instant-print .instant-actions{
+  position:absolute;right:max(var(--pad),env(safe-area-inset-right));
+  bottom:max(12px,3.5vh,env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:clamp(7px,1.1vw,20px);
+  animation:instant-appear .35s ease both;
+}
+#instant-print button{
+  display:grid;place-items:center;
+  width:clamp(48px,4.5vw,63px);height:clamp(48px,4.5vw,63px);
+  color:#554e51;transition:transform .18s;
+}
+#instant-print button svg{width:76%}
+#instant-retake svg{transform:rotate(-5deg)}
+#instant-print button:active{transform:scale(.94)}
+@media (hover:hover){
+  #instant-print button:hover{color:#9b4c37;transform:translateY(-2px)}
+  #instant-next:hover svg{transform:translateX(3px)}
+}
+@keyframes instant-appear{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  #instant-print .instant-card,#instant-print.developed .instant-card{transform:none}
+  #instant-print *{animation:none!important}
+}
